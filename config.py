@@ -5,9 +5,16 @@
 # توکن ربات از @BotFather
 BOT_TOKEN = "545865286:-T5pT7QRZojn297EtRkkGGwHWDKeYYDGU3s"
 
-# توکن کیف پول بله (Provider Token)
-# این توکن را از @BotFather برای پرداخت کیف‌پولی دریافت کرده‌اید
-WALLET_TOKEN = "WALLET-6hplBatEmCDyF7BN"
+# توکن کیف پول واقعی
+WALLET_TOKEN_REAL = "WALLET-6hplBatEmCDyF7BN"
+
+# توکن آزمایشی (فقط صاحب بات می‌تونه باهاش پرداخت کنه)
+WALLET_TOKEN_TEST = "WALLET-TEST-1111111111111111"
+
+# فعلاً از کدوم استفاده بشه؟ True = تست | False = واقعی
+USE_TEST_TOKEN = False
+
+WALLET_TOKEN = WALLET_TOKEN_TEST if USE_TEST_TOKEN else WALLET_TOKEN_REAL
 
 # آیدی/یوزرنیم ربات
 BOT_USERNAME = "pbsbot"

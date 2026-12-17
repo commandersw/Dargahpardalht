@@ -108,8 +108,17 @@ async def mark_payment_paid(
 # =========================
 async def api_call(session: aiohttp.ClientSession, method: str, data: dict) -> dict:
     url = f"{BALE_API}/{method}"
+    if method == "sendInvoice":
+        logger.info("sendInvoice REQUEST: %s", json.dumps(data, ensure_ascii=False))
     async with session.post(url, json=data) as resp:
-        result = await resp.json()
+        text = await resp.text()
+        try:
+            result = json.loads(text)
+        except Exception:
+            logger.error("API non-json %s status=%s body=%s", method, resp.status, text[:500])
+            return {"ok": False, "description": text[:300]}
+        if method == "sendInvoice":
+            logger.info("sendInvoice RESPONSE: %s", json.dumps(result, ensure_ascii=False))
         if not result.get("ok"):
             logger.error("API error %s: %s", method, result)
         return result
@@ -142,7 +151,14 @@ async def send_invoice(
         "provider_token": WALLET_TOKEN,
         "currency": "IRR",
         "prices": prices,
+        "start_parameter": "buy-item",
     }
+    logger.info(
+        "Sending invoice | token=%s | amount_rial=%s | prices=%s",
+        WALLET_TOKEN,
+        AMOUNT_RIAL,
+        prices,
+    )
     return await api_call(session, "sendInvoice", data)
 
 
