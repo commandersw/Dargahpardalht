@@ -3,10 +3,10 @@
 # =========================
 
 # توکن ربات از @BotFather
-BOT_TOKEN = "545865286:-T5pT7QRZojn297EtRkkGGwHWDKeYYDGU3s"
+BOT_TOKEN = "1137101689:fCaIF2MtIXdYWBFJanSM8QaHhpzF4BcWwkQ"
 
 # توکن کیف پول واقعی
-WALLET_TOKEN_REAL = "WALLET-6hplBatEmCDyF7BN"
+WALLET_TOKEN_REAL = "WALLET-nFgE3Mx2tudfVyqM"
 
 # توکن آزمایشی (فقط صاحب بات می‌تونه باهاش پرداخت کنه)
 WALLET_TOKEN_TEST = "WALLET-TEST-1111111111111111"
@@ -17,7 +17,7 @@ USE_TEST_TOKEN = False
 WALLET_TOKEN = WALLET_TOKEN_TEST if USE_TEST_TOKEN else WALLET_TOKEN_REAL
 
 # آیدی/یوزرنیم ربات
-BOT_USERNAME = "pbsbot"
+BOT_USERNAME = "Hssjsjsjbot"
 
 # مبلغ فاکتور (به تومان)
 AMOUNT_TOMAN = 1000
